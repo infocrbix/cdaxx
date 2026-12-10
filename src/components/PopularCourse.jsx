@@ -20,14 +20,7 @@ export default function PopularCourse() {
     if (window.innerWidth < 1024) return setCardsPerView(2);
     setCardsPerView(3);
   };
-
-  useEffect(() => {
-    updateCardsPerView();
-    window.addEventListener("resize", updateCardsPerView);
-    return () => window.removeEventListener("resize", updateCardsPerView);
-  }, []);
-
-  const courses = [
+const courses = [
     { name: "UI / UX", logo: UiUx },
     { name: "AI / ML", logo: AiMl },
     { name: "Java", logo: java },
@@ -36,6 +29,13 @@ export default function PopularCourse() {
     { name: "SQL", logo: SQL },
     { name: "React", logo: ReactLogo },
   ];
+  useEffect(() => {
+    updateCardsPerView();
+    window.addEventListener("resize", updateCardsPerView);
+    return () => window.removeEventListener("resize", updateCardsPerView);
+  }, []);
+
+  
 
   const extendedCourses = [...courses, ...courses];
 
@@ -123,7 +123,7 @@ export default function PopularCourse() {
                       className="absolute inset-0 bg-white rounded-2xl flex flex-col items-center justify-center"
                       style={{ backfaceVisibility: "hidden" }}
                     >
-                      <img src={course.logo} className="w-20 h-20 mb-4" />
+                      <img src={course.image} alt={course.title || "Course image"} />
                       <h3 className="font-semibold">{course.name}</h3>
                     </div>
 

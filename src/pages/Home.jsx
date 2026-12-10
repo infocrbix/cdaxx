@@ -1,11 +1,11 @@
 import { motion } from "framer-motion";
-import consistent from "../assets/Apps/chatbot.gif";
+// import consistent from "../assets/Apps/chatbot.gif";
 import { Star } from "lucide-react";
 import BigHero from "../components/BigHeroCarousel";
 import LearningExperience from "../components/LearningExperience";
 import TrustedBy from "../components/TrustedBy";
 import SmallHero from "../components/SmallHero";
-import WhyCDaX from "../components/PopularCourse";
+// import WhyCDaX from "../components/PopularCourse";
 import ContactUs from "../components/ContactUs";
 import { Link } from "react-router-dom";
 import logo from "../assets/cdaxxlogo.png";
@@ -14,33 +14,33 @@ import PopularCourse from "../components/PopularCourse";
 
 /* GLOBAL ANIMATION VARIANTS */
 
-const staggerContainer = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.12 } },
-};
+// const staggerContainer = {
+//   hidden: {},
+//   show: { transition: { staggerChildren: 0.12 } },
+// };
 
-const fadeText = {
-  hidden: { opacity: 0, y: 30 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: "easeOut" } },
-};
+// const fadeText = {
+//   hidden: { opacity: 0, y: 30 },
+//   show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: "easeOut" } },
+// };
 
-const scrollMorph = {
-  hidden: { opacity: 0, y: 90, scale: 0.92, borderRadius: "60px" },
-  show: {
-    opacity: 1,
-    y: 0,
-    scale: 1,
-    borderRadius: "16px",
-    transition: { duration: 0.9, ease: "easeOut" },
-  },
-};
+// const scrollMorph = {
+//   hidden: { opacity: 0, y: 90, scale: 0.92, borderRadius: "60px" },
+//   show: {
+//     opacity: 1,
+//     y: 0,
+//     scale: 1,
+//     borderRadius: "16px",
+//     transition: { duration: 0.9, ease: "easeOut" },
+//   },
+// };
 
-const floatingImage = {
-  animate: {
-    y: [0, -14, 0],
-    transition: { duration: 4, repeat: Infinity, ease: "easeInOut" },
-  },
-};
+// const floatingImage = {
+//   animate: {
+//     y: [0, -14, 0],
+//     transition: { duration: 4, repeat: Infinity, ease: "easeInOut" },
+//   },
+// };
 
 /*  COMPONENT  */
 export default function HomeSections() {

@@ -259,10 +259,10 @@ export default function AskAnything() {
   // 📞 Support
   if (["support", "help", "contact"].some(w => lower.includes(w)))
     return "Our support team is available via live chat and email support.";
-
+    // return "Thanks for your question 😊 Please ask about courses, fees, certificate, demo, or placement.";
     return "Our support team is available via live chat and email support.";
   // Default fallback
-  return "Thanks for your question 😊 Please ask about courses, fees, certificate, demo, or placement.";
+    
 };
 
 
