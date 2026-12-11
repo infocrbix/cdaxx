@@ -213,8 +213,7 @@ export default function ForBusiness() {
             </p>
 
             <div className="flex flex-wrap justify-center items-center gap-7 md:gap-10">
-              {[
-                "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Google_2015_logo.svg/1200px-Google_2015_logo.svg.png",
+              {["https://cdn.vectorstock.com/i/1000v/47/20/google-logo-vector-50014720.jpg",
                 "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Microsoft_logo.svg/500px-Microsoft_logo.svg.png",
                 "https://logos-world.net/wp-content/uploads/2020/04/Amazon-Logo.png",
                 "https://pngimg.com/d/meta_PNG5.png",
