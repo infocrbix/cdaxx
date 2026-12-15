@@ -1,0 +1,88 @@
+=== CDAX Model Discovery ===
+dotenv loaded OK
+Key present: True | length: 53
+google-genai imported OK
+
+--- Test 1: gemini-1.5-flash generateContent ---
+gemini-1.5-flash: FAILED | error: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}}
+
+--- Test 2: gemini-2.0-flash generateContent ---
+gemini-2.0-flash: FAILED | error: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.0-flash is no longer available. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}
+
+--- Test 3: gemini-2.0-flash-lite generateContent ---
+gemini-2.0-flash-lite: FAILED | error: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.0-flash-lite is no longer available. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}
+
+--- Test 4: gemini-1.5-pro generateContent ---
+gemini-1.5-pro: FAILED | error: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-1.5-pro is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}}
+
+--- Test 5: List models ---
+Total models: 67
+  models/gemini-2.5-flash-preview-tts | Gemini 2.5 Flash Preview TTS | methods: []
+  models/gemini-2.5-pro-preview-tts | Gemini 2.5 Pro Preview TTS | methods: []
+  models/gemma-4-26b-a4b-it | Gemma 4 26B A4B IT | methods: []
+  models/gemma-4-31b-it | Gemma 4 31B IT | methods: []
+  models/gemini-flash-latest | Gemini Flash Latest | methods: []
+  models/gemini-flash-lite-latest | Gemini Flash-Lite Latest | methods: []
+  models/gemini-pro-latest | Gemini Pro Latest | methods: []
+  models/gemini-2.5-pro | Gemini 2.5 Pro | methods: []
+  models/gemini-2.5-flash | Gemini 2.5 Flash | methods: []
+  models/gemini-2.5-flash-lite | Gemini 2.5 Flash-Lite | methods: []
+  models/gemini-2.5-flash-image | Nano Banana | methods: []
+  models/gemini-3-flash-preview | Gemini 3 Flash Preview | methods: []
+  models/gemini-3.1-pro-preview | Gemini 3.1 Pro Preview | methods: []
+  models/gemini-3.1-pro-preview-customtools | Gemini 3.1 Pro Preview Custom Tools | methods: []
+  models/gemini-3.1-flash-lite-preview | Gemini 3.1 Flash Lite Preview | methods: []
+  models/gemini-3.1-flash-lite | Gemini 3.1 Flash Lite | methods: []
+  models/gemini-3-pro-image-preview | Nano Banana Pro | methods: []
+  models/gemini-3-pro-image | Nano Banana Pro | methods: []
+  models/nano-banana-pro-preview | Nano Banana Pro | methods: []
+  models/gemini-3.1-flash-image-preview | Nano Banana 2 | methods: []
+  models/gemini-3.1-flash-image | Nano Banana 2 | methods: []
+  models/gemini-3.1-flash-lite-image | Nano Banana 2 Lite | methods: []
+  models/gemini-nano-banana-2.1 | Nano Banana 2.1 | methods: []
+  models/gemini-3.5-flash | Gemini 3.5 Flash | methods: []
+  models/gemini-3.5-flash-lite | Gemini 3.5 Flash Lite | methods: []
+  models/gemini-omni-flash-preview | Gemini Omni Flash Preview | methods: []
+  models/gemini-omni-1.1-flash | Gemini Omni 1.1 Flash | methods: []
+  models/gemini-omni-1.2-flash | Gemini Omni 1.2 Flash | methods: []
+  models/gemini-3.5-transcribe | Gemini 3.5 Transcribe | methods: []
+  models/gemini-3.6-flash | Gemini 3.6 Flash | methods: []
+  models/gemini-3.7-flash | Gemini 3.7 Flash | methods: []
+  models/gemini-3.8-flash | Gemini 3.8 Flash | methods: []
+  models/gemini-4-argon | Gemini 4 Argon | methods: []
+  models/gemini-4-carbon | Gemini 4 Carbon | methods: []
+  models/gemini-4-hydrogen | Gemini 4 Hydrogen | methods: []
+  models/gemini-4-neon | Gemini 4 Neon | methods: []
+  models/lyria-3-clip-preview | Lyria 3 Clip Preview | methods: []
+  models/lyria-3-pro-preview | Lyria 3 Pro Preview | methods: []
+  models/lyria-3.5 | Lyria 3.5 | methods: []
+  models/gemini-3.1-flash-tts-preview | Gemini 3.1 Flash TTS Preview | methods: []
+  models/gemini-3.8-flash-tts | Gemini 3.8 Flash TTS | methods: []
+  models/gemini-3.8-flash-lite-tts | Gemini 3.8 Flash Lite TTS | methods: []
+  models/gemini-robotics-er-2-preview | Gemini Robotics-ER 2 Preview | methods: []
+  models/gemini-2.5-computer-use-preview-10-2025 | Gemini 2.5 Computer Use Preview 10-2025 | methods: []
+  models/antigravity-preview-05-2026 | Antigravity Agent Preview | methods: []
+  models/antigravity-preview-09-2026 | Antigravity Agent Preview | methods: []
+  models/antigravity-preview-latest | Antigravity Agent Preview Latest | methods: []
+  models/deep-research-max-preview-04-2026 | Deep Research Max Preview (Apr-21-2026) | methods: []
+  models/deep-research-preview-04-2026 | Deep Research Preview (Apr-21-2026) | methods: []
+  models/gemini-embedding-001 | Gemini Embedding 001 | methods: []
+  models/gemini-embedding-2-preview | Gemini Embedding 2 Preview | methods: []
+  models/gemini-embedding-2 | Gemini Embedding 2 | methods: []
+  models/aqa | Model that performs Attributed Question Answering. | methods: []
+  models/gemini-3.5-transcribe-live | Gemini 3.5 Transcribe Live | methods: []
+  models/gemini-2.5-flash-native-audio-latest | Gemini 2.5 Flash Native Audio Latest | methods: []
+  models/gemini-2.5-flash-native-audio-preview-09-2025 | Gemini 2.5 Flash Native Audio Preview 09-2025 | methods: []
+  models/gemini-2.5-flash-native-audio-preview-12-2025 | Gemini 2.5 Flash Native Audio Preview 12-2025 | methods: []
+  models/gemini-3.1-flash-live-preview | Gemini 3.1 Flash Live Preview | methods: []
+  models/gemini-3.8-live | Gemini 3.8 Live | methods: []
+  models/gemini-3.8-live-extended-thinking | Gemini 3.8 Live Extended Thinking | methods: []
+  models/gemini-4-live | Gemini 4 Live | methods: []
+  models/genie-4 | Genie 4 | methods: []
+  models/gemini-robotics-er-2-streaming-preview | Gemini Robotics-ER 2 Streaming Preview | methods: []
+  models/gemini-3.5-live-translate-preview | Gemini 3.5 Live Translate Preview | methods: []
+  models/gemini-4-live-translate | Gemini 4 Live Translate | methods: []
+  models/lyria-realtime-exp | Lyria Realtime Experimental | methods: []
+  models/gemini-decision-1 | Gemini Decision 1 | methods: []
+
+=== Done ===

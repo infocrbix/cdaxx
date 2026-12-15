@@ -1,0 +1,26 @@
+Key present: True
+
+=== Testing generateContent on each candidate ===
+
+Testing: gemini-3.8-flash
+  RESULT: FAILED | 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+
+Testing: gemini-3.5-flash-lite
+  RESULT: SUCCESS | reply: WORKING
+
+Testing: gemini-2.5-flash
+  RESULT: FAILED | 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest fe
+
+Testing: gemini-2.5-pro
+  RESULT: FAILED | 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-pro is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features 
+
+Testing: gemini-2.5-flash-lite
+  RESULT: FAILED | 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the late
+
+Testing: gemini-3.5-flash
+  RESULT: SUCCESS | reply: WORKING
+
+Testing: gemini-flash-latest
+  RESULT: FAILED | 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+
+=== Working models: ['gemini-3.5-flash-lite', 'gemini-3.5-flash'] ===
