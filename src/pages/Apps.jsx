@@ -107,7 +107,7 @@ export default function Apps() {
             <p className="text-gray-700 text-base sm:text-lg">
               Start learning smarter with CDaX across your devices.
             </p>
-            <Link to="/downlod">
+            <Link to="/apps">
             <motion.a
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}

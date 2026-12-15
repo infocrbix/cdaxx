@@ -2,13 +2,10 @@
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 
-import java from "../assets/course/JAVA.png";
-import python from "../assets/course/PYTHON.png";
-import flutter from "../assets/course/FLUTTER.png";
-import UiUx from "../assets/course/UiUx.jpg";
-import AiMl from "../assets/course/AiMll.png";
-import SQL from "../assets/course/SQL.png";
-import ReactLogo from "../assets/course/REACT.png";
+import { Link } from "react-router-dom";
+import { courses } from "../data/courses";
+import { useEnquiry } from "../context/EnquiryContext";
+import { btnOutline, btnPrimary } from "./ui";
 
 export default function PopularCourse() {
   const [index, setIndex] = useState(0);
@@ -16,17 +13,7 @@ export default function PopularCourse() {
   const [activeCard, setActiveCard] = useState(null);
   const [cardsPerView, setCardsPerView] = useState(3);
   const [animate, setAnimate] = useState(true);
-
-  // Course data
-  const courses = [
-    { name: "UI / UX", logo: UiUx },
-    { name: "AI / ML", logo: AiMl },
-    { name: "Java", logo: java },
-    { name: "Python", logo: python },
-    { name: "Flutter", logo: flutter },
-    { name: "SQL", logo: SQL },
-    { name: "React", logo: ReactLogo },
-  ];
+  const { openEnquiry } = useEnquiry();
 
   // Responsive cards
   useEffect(() => {
@@ -75,33 +62,20 @@ export default function PopularCourse() {
     } else {
       setAnimate(true);
     }
-  }, [index, courses.length]);
-
-  // App download link
-  const getDownloadLink = () => {
-    const ua = navigator.userAgent.toLowerCase();
-
-    if (
-      ua.includes("iphone") ||
-      ua.includes("ipad") ||
-      ua.includes("ipod") ||
-      ua.includes("macintosh") ||
-      ua.includes("mac os")
-    ) {
-      return "https://apps.apple.com";
-    }
-
-    return "https://play.google.com/store";
-  };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [index]);
 
   return (
     <section className="py-24 bg-blue-50 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4">
 
         {/* Heading */}
-        <h2 className="text-4xl font-bold text-center mb-12">
+        <h2 className="text-4xl font-bold text-center mb-3 font-heading">
           Our Popular Courses
         </h2>
+        <p className="text-center text-gray-600 mb-12">
+          Hover or tap a course to see details, or open the full catalogue.
+        </p>
 
         {/* Carousel */}
         <div className="overflow-hidden">
@@ -197,19 +171,25 @@ export default function PopularCourse() {
                         Live Projects • Certificate
                       </p>
 
-                      <button
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          window.open(
-                            getDownloadLink(),
-                            "_blank",
-                            "noopener,noreferrer"
-                          );
-                        }}
-                        className="bg-white text-black px-5 py-2 rounded-lg shadow hover:scale-105 transition"
-                      >
-                        Download App
-                      </button>
+                      <div className="flex gap-2">
+                        <Link
+                          to={`/courses/${course.slug}`}
+                          onClick={(e) => e.stopPropagation()}
+                          className="bg-white text-blue-700 font-semibold px-4 py-2 rounded-lg shadow hover:scale-105 transition"
+                        >
+                          View details
+                        </Link>
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            openEnquiry("enquiry", course.name);
+                          }}
+                          className="border border-white text-white font-semibold px-4 py-2 rounded-lg hover:bg-white/10 transition"
+                        >
+                          Enquire
+                        </button>
+                      </div>
 
                     </div>
 
@@ -218,6 +198,11 @@ export default function PopularCourse() {
               </div>
             ))}
           </motion.div>
+        </div>
+
+        <div className="mt-12 flex flex-wrap justify-center gap-3">
+          <Link to="/courses" className={btnPrimary}>View all courses</Link>
+          <Link to="/courses#compare" className={btnOutline}>Compare courses</Link>
         </div>
 
       </div>
