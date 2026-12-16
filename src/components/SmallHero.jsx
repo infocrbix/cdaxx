@@ -29,14 +29,14 @@ export default function SmallHero() {
         whileInView="show"
         viewport={{ once: false }}
       >
-        <motion.h2 variants={fadeText} className="text-4xl md:text-5xl font-bold mb-8 font-heading tracking-tight">
+        <motion.h1 variants={fadeText} className="text-4xl md:text-5xl font-bold mb-8 font-heading tracking-tight">
           Learn better. <br /> Stay consistent.
-        </motion.h2>
+        </motion.h1>
         <motion.p variants={fadeText} className="text-gray-700 mb-6 max-w-md">
           CDAXX helps you learn with structured courses, progress tracking and daily streaks — all in one app.
         </motion.p>
         <motion.div variants={fadeText} className="flex gap-4">
-            <Link to="/get-started">
+            <Link to="/downlod">
           <motion.button whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.9 }} className="px-8 py-3 rounded-full bg-blue-600 text-white font-semibold shadow-xl">
             Get CdaxApp
           </motion.button>

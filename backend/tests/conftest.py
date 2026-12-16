@@ -1,42 +1,37 @@
 import pytest
+from unittest.mock import patch, MagicMock
 from httpx import AsyncClient, ASGITransport
-from sqlalchemy import create_engine
-from sqlalchemy.orm import sessionmaker
 
-from app.database import Base, get_db
 
-TEST_DB_URL = "sqlite:///./test_chatbot_async.db"
-test_engine = create_engine(TEST_DB_URL, connect_args={"check_same_thread": False})
-TestSessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=test_engine)
+MOCK_GEMINI_REPLY = "This is a mocked Gemini response for testing."
 
 
 @pytest.fixture(autouse=True)
-def setup_test_db():
-    """Fresh test DB for every test, override get_db dependency."""
-    Base.metadata.create_all(bind=test_engine)
+def mock_settings(monkeypatch):
+    """Inject safe test settings so no real .env is needed during tests."""
+    monkeypatch.setenv("GEMINI_API_KEY", "test-key-not-real")
+    monkeypatch.setenv("GEMINI_MODEL", "gemini-1.5-flash")
+    monkeypatch.setenv("FRONTEND_ORIGIN", "http://localhost:3000")
+    monkeypatch.setenv("MAX_HISTORY_TURNS", "10")
+    monkeypatch.setenv("SESSION_TIMEOUT_SECONDS", "3600")
 
-    from app.main import app
-
-    def override_get_db():
-        db = TestSessionLocal()
-        try:
-            yield db
-        finally:
-            db.close()
-
-    app.dependency_overrides[get_db] = override_get_db
-    yield
-    Base.metadata.drop_all(bind=test_engine)
-    app.dependency_overrides.clear()
-    try:
-        import os
-        os.remove("./test_chatbot_async.db")
-    except OSError:
-        pass
+    # Clear lru_cache so settings reload with test env vars
+    from app.config import get_settings
+    get_settings.cache_clear()
 
 
 @pytest.fixture
-async def client(setup_test_db):
+def mock_gemini():
+    """Patch Gemini generate_reply to return a fixed string."""
+    with patch(
+        "app.services.gemini_service.generate_reply",
+        return_value=MOCK_GEMINI_REPLY,
+    ) as mock:
+        yield mock
+
+
+@pytest.fixture
+async def client(mock_settings):
     from app.main import app
     async with AsyncClient(
         transport=ASGITransport(app=app), base_url="http://test"
