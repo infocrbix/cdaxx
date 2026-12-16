@@ -349,7 +349,7 @@ class ConversationEngine:
         if option not in EXP_OPTIONS:
             return _resp(self.sid, S_EXPERIENCE, "Please select one of the options.", "options",
                          options=EXP_OPTIONS, error="Invalid selection.")
-        answers = self.session.answers or {}
+        answers = dict(self.session.answers or {})
         answers["experience"] = option
         self._update(answers=answers, current_state=S_MODE)
         self._save("student", option)
@@ -361,7 +361,7 @@ class ConversationEngine:
         if option not in MODE_OPTIONS:
             return _resp(self.sid, S_MODE, "Please select a learning mode.", "options",
                          options=MODE_OPTIONS, error="Invalid selection.")
-        answers = self.session.answers or {}
+        answers = dict(self.session.answers or {})
         answers["mode"] = option
         self._update(answers=answers, current_state=S_SCHEDULE)
         self._save("student", option)
@@ -373,7 +373,7 @@ class ConversationEngine:
         if option not in SCHEDULE_OPTIONS:
             return _resp(self.sid, S_SCHEDULE, "Please select a schedule.", "options",
                          options=SCHEDULE_OPTIONS, error="Invalid selection.")
-        answers = self.session.answers or {}
+        answers = dict(self.session.answers or {})
         answers["schedule"] = option
         self._update(answers=answers, current_state=S_CONFIRMATION)
         self._save("student", option)
