@@ -24,10 +24,6 @@ export default function TrustedBy() {
         >
           {[
             {
-              src: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Google_2015_logo.svg/1200px-Google_2015_logo.svg.png",
-              alt: "Google",
-            },
-            {
               src: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Microsoft_logo.svg/500px-Microsoft_logo.svg.png",
               alt: "Microsoft",
             },
